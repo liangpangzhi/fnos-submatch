@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>字幕匹配助手</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">
+      <div class="logo">字</div>
+      <div>
+        <h1>字幕匹配助手</h1>
+        <div class="sub">自动扫描影音目录 · 匹配中文字幕 · 按视频同名落盘</div>
+      </div>
+    </div>
+    <div class="badge" id="badge"><i class="dot"></i><span id="badgeText">连接中…</span></div>
+  </header>
+
+  <div class="grid">
+    <div class="col-left">
+
+      <div class="card">
+        <h2>影音目录 <span class="tag">仅这些目录会被递归扫描</span></h2>
+        <ul class="dir-list" id="dirList">
+          <li><span class="empty">尚未添加目录</span></li>
+        </ul>
+        <div class="dir-add">
+          <input type="text" id="dirInput" placeholder="例如 /vol1/1000/Media/电影">
+          <button id="btnBrowse">浏览…</button>
+          <button class="primary" id="btnAddDir">添加</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>字幕源与策略</h2>
+        <div class="switch-row">
+          <div>
+            <div>迅雷字幕库（按 GCID 精确匹配）</div>
+            <div class="hint" style="color:#64748b;font-size:11px">推荐开启，命中率最高</div>
+          </div>
+          <label class="switch"><input type="checkbox" id="swXunlei"><span class="slider"></span></label>
+        </div>
+        <div class="switch-row">
+          <div>
+            <div>subtitlecat（按片名模糊搜索）</div>
+            <div class="hint" style="color:#64748b;font-size:11px">迅雷无结果时兜底，较慢</div>
+          </div>
+          <label class="switch"><input type="checkbox" id="swSubcat"><span class="slider"></span></label>
+        </div>
+        <div class="switch-row">
+          <div>
+            <div>覆盖已存在的字幕</div>
+            <div class="hint" style="color:#64748b;font-size:11px">关闭时，视频旁已有字幕会跳过</div>
+          </div>
+          <label class="switch"><input type="checkbox" id="swOverwrite"><span class="slider"></span></label>
+        </div>
+        <div class="row" style="margin-top:14px">
+          <div class="field" style="flex:1;margin:0">
+            <label>自动扫描间隔（小时，0 = 仅手动）</label>
+            <input type="number" id="inpInterval" min="0" max="720" step="0.5" value="6">
+          </div>
+          <div class="field" style="flex:1;margin:0">
+            <label>最小文件大小（MB）</label>
+            <input type="number" id="inpMinSize" min="0" max="10240" step="10" value="20">
+          </div>
+        </div>
+        <div class="row" style="margin-top:14px">
+          <button class="primary" id="btnSave">保存设置</button>
+          <button id="btnScan">立即扫描</button>
+          <button class="danger" id="btnStop">停止</button>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="col-right">
+      <div class="card">
+        <h2>当前任务</h2>
+        <div class="progress-wrap"><div class="progress-bar" id="bar"></div></div>
+        <div class="stats">
+          <div class="stat"><b id="stScanned">0</b><span>已扫描</span></div>
+          <div class="stat"><b id="stSkipped">0</b><span>已有字幕</span></div>
+          <div class="stat"><b id="stDownloaded">0</b><span>新增字幕</span></div>
+          <div class="stat"><b id="stFailed">0</b><span>未找到</span></div>
+        </div>
+        <div class="current" id="current">等待任务…</div>
+        <div class="current" id="lastResult"></div>
+      </div>
+
+      <div class="card">
+        <h2>运行日志 <span class="tag" id="logTag"></span></h2>
+        <div class="logs" id="logs"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="note">
+    字幕保存为「视频同名 + 字幕扩展名」，存放于视频所在目录，播放器可自动加载。<br>
+    移植自「字幕搜索工具 2.1」（原作者：暗号），本应用为非官方 fnOS 版本。
+  </footer>
+</div>
+
+<div class="modal" id="modal">
+  <div class="modal-body">
+    <h3>选择目录</h3>
+    <div class="browser-path" id="browsePath">/</div>
+    <div class="browser-list" id="browseList"></div>
+    <div class="row" style="margin-top:12px;justify-content:flex-end">
+      <button id="btnUp">上一级</button>
+      <button id="btnPick">选用此目录</button>
+      <button id="btnCancel">取消</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>

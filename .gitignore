@@ -1,0 +1,21 @@
+# 构建产物（由 packaging/build_fpk.py 生成）
+dist/
+src/cmd/
+src/config/
+src/wizard/
+src/manifest
+src/ICON.PNG
+src/ICON_256.PNG
+src/app/ui/
+src/build/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
